@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Password Validation</title>
+</head>
+
+<body>
+
+<h2>Password Form</h2>
+
+<form id="form">
+
+<input type="password" id="password" placeholder="Enter password">
+<button type="submit">Submit</button>
+
+<p id="message"></p>
+
+</form>
+
+<script>
+
+const form = document.querySelector("#form")
+const passwordInput = document.querySelector("#password")
+const message = document.querySelector("#message")
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault()
+
+const password = passwordInput.value
+
+const regex = /^(?=.*[A-Z]).{8,10}$/
+
+if(regex.test(password)){
+    message.innerText = "Valid Password ✅"
+    message.style.color = "green"
+}
+else{
+    message.innerText = "Password must be 8-10 characters and contain at least one uppercase letter ❌"
+    message.style.color = "red"
+}
+
+})
+
+</script>
+
+</body>
+</html>
